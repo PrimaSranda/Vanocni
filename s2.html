@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3028">
+  <title>Vánoční kvíz | PrimaSranda</title>
+  <style>
+    :root {
+      --gold: #f6d17c;
+      --cream: #fff8e9;
+      --muted: #c8d8ca;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 20%, #1d674e 0, transparent 46%),
+        linear-gradient(145deg, #082720, #104336 58%, #092a24);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .5;
+      background-image:
+        radial-gradient(2px 2px at 12% 18%, #fff 98%, transparent),
+        radial-gradient(3px 3px at 82% 25%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 37% 76%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 68% 63%, #fff 98%, transparent);
+      background-size: 230px 260px;
+      animation: snow 16s linear infinite;
+    }
+
+    @keyframes snow {
+      to { background-position: 0 260px; }
+    }
+
+    .lights {
+      height: 42px;
+      display: flex;
+      justify-content: space-around;
+      position: relative;
+    }
+
+    .lights::before {
+      content: "";
+      position: absolute;
+      top: -35px;
+      left: -4%;
+      width: 108%;
+      height: 68px;
+      border-bottom: 2px solid #d5bd85;
+      border-radius: 0 0 50% 50%;
+    }
+
+    .bulb {
+      position: relative;
+      width: 12px;
+      height: 17px;
+      margin-top: 22px;
+      border-radius: 45%;
+      background: var(--c);
+      box-shadow: 0 0 12px 4px color-mix(in srgb, var(--c), transparent 42%);
+      animation: glow 1.4s ease-in-out infinite alternate;
+      animation-delay: var(--d);
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 4px;
+      width: 5px;
+      height: 4px;
+      background: #d9c995;
+    }
+
+    @keyframes glow {
+      to { filter: brightness(1.7); transform: scale(1.13); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      padding: 22px 22px 46px;
+    }
+
+    header {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 6px 0 8px;
+      color: #d9e5d8;
+      font-size: .76rem;
+      font-weight: bold;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--gold);
+      font: 600 clamp(2.1rem, 6vw, 4.6rem)/1.07 Georgia, "Times New Roman", serif;
+      letter-spacing: -.035em;
+      text-shadow: 0 3px 0 #805d22, 0 8px 26px #f6d17c45;
+      text-wrap: balance;
+    }
+
+    .intro {
+      margin: 12px auto 0;
+      color: #e1eadc;
+      font-size: clamp(1rem, 2.4vw, 1.18rem);
+      line-height: 1.55;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(110px, 1fr) minmax(0, 720px) minmax(110px, 1fr);
+      align-items: center;
+      gap: 18px;
+    }
+
+    .elf {
+      display: block;
+      width: 100%;
+      max-width: 210px;
+      height: 350px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 16px #04171180);
+      animation: float 3.2s ease-in-out infinite;
+    }
+
+    .elf.left { justify-self: end; }
+    .elf.right { justify-self: start; animation-delay: -1.6s; }
+
+    @keyframes float {
+      50% { transform: translateY(-9px) rotate(1deg); }
+    }
+
+    .panel {
+      min-width: 0;
+      padding: clamp(18px, 3vw, 30px);
+      border: 1px solid #f6d17c70;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #104333ed, #092b25f2);
+      box-shadow: 0 22px 65px #031b1690, inset 0 1px #ffffff18;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 11px;
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: bold;
+    }
+
+    .progress-track {
+      height: 8px;
+      margin-bottom: 23px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #ffffff20;
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #f0bd58, #fff0aa);
+      transition: width .35s ease;
+    }
+
+    .question-kicker {
+      color: #f3d183;
+      font-size: .76rem;
+      font-weight: bold;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 8px 0 20px;
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      line-height: 1.3;
+    }
+
+    .answers { display: grid; gap: 10px; }
+
+    .answer {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      min-height: 58px;
+      padding: 10px 14px;
+      border: 1px solid #d8e6d52f;
+      border-radius: 14px;
+      color: var(--cream);
+      background: #ffffff0b;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .answer:hover:not(:disabled),
+    .answer:focus-visible {
+      border-color: var(--gold);
+      background: #ffffff16;
+      outline: none;
+    }
+
+    .answer:disabled { cursor: default; }
+
+    .letter {
+      display: grid;
+      place-items: center;
+      flex: 0 0 36px;
+      height: 36px;
+      border-radius: 11px;
+      color: #243426;
+      background: linear-gradient(145deg, #ffe6a2, #eab84d);
+      font-weight: 900;
+    }
+
+    .answer.correct { border-color: #80dc9b; background: #174e3b; }
+    .answer.wrong { border-color: #f37f70; background: #572f2c; }
+
+    .feedback {
+      min-height: 27px;
+      margin: 12px 0 0;
+      color: #ffe8b0;
+      font-weight: bold;
+    }
+
+    .action {
+      display: none;
+      margin: 5px 0 0;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 999px;
+      color: #31220b;
+      background: linear-gradient(135deg, #ffe6a2, #efbd55);
+      box-shadow: 0 8px 22px #0003;
+      font: 900 1rem "Trebuchet MS", Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .action.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .word-area {
+      display: none;
+      margin-top: 25px;
+      padding-top: 21px;
+      border-top: 1px solid #f6d17c45;
+      text-align: center;
+    }
+
+    .word-area.show { display: block; }
+
+    .word-area h3 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font: 600 1.45rem Georgia, serif;
+    }
+
+    .word-area p {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .slots {
+      display: flex;
+      justify-content: center;
+      gap: clamp(4px, 1.5vw, 10px);
+      margin: 0 auto 16px;
+    }
+
+    .slot {
+      display: grid;
+      place-items: center;
+      width: clamp(30px, 7vw, 46px);
+      height: clamp(38px, 8vw, 52px);
+      border: 1px solid #f6d17c80;
+      border-bottom: 3px solid var(--gold);
+      border-radius: 9px 9px 4px 4px;
+      color: #fff4d6;
+      background: #ffffff0b;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .secret-form {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .secret-input {
+      width: min(290px, 100%);
+      min-height: 48px;
+      padding: 10px 15px;
+      border: 1px solid #f6d17c88;
+      border-radius: 12px;
+      color: #173c30;
+      background: #fff9ed;
+      font: 900 1rem "Trebuchet MS", Arial, sans-serif;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .secret-input::placeholder {
+      color: #778477;
+      font-weight: normal;
+      text-transform: none;
+    }
+
+    .check {
+      min-height: 48px;
+      padding: 11px 17px;
+      border: 0;
+      border-radius: 12px;
+      color: #1d2c20;
+      background: var(--gold);
+      font: 900 .95rem "Trebuchet MS", Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .secret-feedback {
+      min-height: 26px;
+      margin: 10px 0 0;
+      font-weight: bold;
+    }
+
+    .next {
+      display: none;
+      margin: 10px auto 0;
+      text-decoration: none;
+    }
+
+    .next.show { display: inline-flex; }
+
+    .source {
+      margin: 24px 0 0;
+      color: #cad9cc;
+      font-size: .8rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .source a { color: #ffe19a; }
+
+    @media (max-width: 760px) {
+      .wrap { padding: 16px 14px 32px; }
+      .stage {
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+        gap: 8px;
+      }
+      .panel { grid-column: 1 / -1; grid-row: 2; padding: 19px 16px; }
+      .elf {
+        grid-row: 1;
+        width: min(34vw, 130px);
+        height: 125px;
+        object-position: center bottom;
+      }
+      .elf.left { justify-self: end; }
+      .elf.right { justify-self: start; }
+      .answer { min-height: 56px; font-size: .94rem; }
+    }
+
+    @media (max-width: 390px) {
+      .wrap { padding-inline: 10px; }
+      .panel { padding: 17px 13px; }
+      .answer { gap: 9px; padding: 9px 10px; }
+      .letter { flex-basis: 33px; height: 33px; }
+      .elf { height: 105px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="lights" aria-hidden="true">
+    <i class="bulb" style="--c:#f66b58;--d:-.2s"></i>
+    <i class="bulb" style="--c:#f3d16f;--d:-.7s"></i>
+    <i class="bulb" style="--c:#72d3a4;--d:-1.1s"></i>
+    <i class="bulb" style="--c:#76c8f2;--d:-.4s"></i>
+    <i class="bulb" style="--c:#f66b58;--d:-1.4s"></i>
+    <i class="bulb" style="--c:#f3d16f;--d:-.9s"></i>
+    <i class="bulb" style="--c:#72d3a4;--d:-.3s"></i>
+    <i class="bulb" style="--c:#76c8f2;--d:-1.6s"></i>
+  </div>
+
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">PrimaSranda • Vánoční mise 02</p>
+      <h1>Tak jo, ještě se trochu ohřejem!</h1>
+      <p class="intro">
+        A taky zapneme vaše mozkové závity. Osm otázek, osm písmen.
+        Skřítci doufají, že jste dávali pozor.
+      </p>
+    </header>
+
+    <section class="stage" aria-label="Vánoční kvíz">
+      <img class="elf left" src="SS1.png" alt="Vánoční skřítek SS1">
+
+      <div class="panel">
+        <div class="progress-head">
+          <span id="progressText">Otázka 1 z 8</span>
+          <span id="scoreText">Tajenka: 0 / 8</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="quiz">
+          <div class="question-kicker" id="questionKicker"></div>
+          <h2 id="questionText"></h2>
+          <div class="answers" id="answers"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+          <button class="action" id="nextQuestion" type="button">Další otázka →</button>
+        </div>
+
+        <section class="word-area" id="wordArea">
+          <h3>Písmena už máte. Co z nich vzniklo?</h3>
+          <p>Poskládejte je a tajenku přepište do políčka.</p>
+          <div class="slots" id="slots" aria-label="Vyluštěná písmena"></div>
+
+          <form class="secret-form" id="secretForm">
+            <input
+              class="secret-input"
+              id="secretInput"
+              type="text"
+              autocomplete="off"
+              maxlength="8"
+              placeholder="Sem napište tajenku"
+              aria-label="Tajenka"
+            >
+            <button class="check" type="submit">Ověřit</button>
+          </form>
+
+          <p class="secret-feedback" id="secretFeedback" aria-live="polite"></p>
+          <a class="action next" id="nextPage" href="3.html">Jdeme dál! →</a>
+        </section>
+      </div>
+
+      <img class="elf right" src="HH1.png" alt="Vánoční skřítek HH1">
+    </section>
+
+    <p class="source">
+      Otázky vycházejí z vánočního kvízu o tradicích ve světě.
+      <a href="https://blog.fischer.cz/zajimavosti/vanoce-tradice-svet"
+         target="_blank" rel="noopener">Zdroj: Fischer.cz</a>
+    </p>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        place: "Katalánsko",
+        text: "Co znamená katalánské „Caga tió“?",
+        choices: [
+          ["V", "Kakající poleno", true],
+          ["K", "Vánoční hvězda", false],
+          ["M", "Dřevěný pastýř", false]
+        ]
+      },
+      {
+        place: "Katalánsko",
+        text: "Co mají děti dělat s polenem Caga tió, aby jim nadělilo dárky?",
+        choices: [
+          ["Y", "Krmit ho, zpívat mu a ťukat do něj holí.", true],
+          ["F", "Zabalit ho do deky a nechat u dveří.", false],
+          ["J", "Postavit ho na střechu a polít kakaem.", false]
+        ]
+      },
+      {
+        place: "Japonsko",
+        text: "Proč si někteří lidé v Japonsku dávají na Vánoce KFC?",
+        choices: [
+          ["B", "Protože KFC rozdává dárky všem dětem.", false],
+          ["Š", "Kvůli úspěšné kampani z roku 1974.", true],
+          ["P", "Protože se tam tradičně nejí nic jiného než kuře.", false]
+        ]
+      },
+      {
+        place: "Itálie",
+        text: "Kdo podle tradice nosí dětem v Itálii dárky 6. ledna?",
+        choices: [
+          ["N", "Sněhulák jménem Gino.", false],
+          ["E", "Befana, stařena létající na koštěti.", true],
+          ["L", "Ježíšek, který se opozdil kvůli uzávěrce.", false]
+        ]
+      },
+      {
+        place: "Norsko",
+        text: "Proč se v Norsku podle pověry na Vánoce schovávají košťata?",
+        choices: [
+          ["T", "Aby se s nimi omylem nesmetly dárky.", false],
+          ["C", "Protože se na Štědrý den nesmí uklízet.", false],
+          ["H", "Aby je nenašly čarodějnice a neodletěly na nich.", true]
+        ]
+      },
+      {
+        place: "Venezuela",
+        text: "Jak se lidé v Caracasu někdy dopravují na vánoční mši?",
+        choices: [
+          ["R", "Na kolečkových bruslích.", true],
+          ["G", "Na saních tažených osly.", false],
+          ["W", "Na kole, které zdobí rolničky.", false]
+        ]
+      },
+      {
+        place: "Argentina",
+        text: "Čím se podle tradice zdobí vánoční stromek, aby vypadal zasněženě?",
+        choices: [
+          ["A", "Vatou.", true],
+          ["I", "Moučkovým cukrem.", false],
+          ["Z", "Bílými ponožkami.", false]
+        ]
+      },
+      {
+        place: "Německo",
+        text: "Jaká neobvyklá ozdoba se hledá na německém vánočním stromku?",
+        choices: [
+          ["D", "Zavařená okurka.", true],
+          ["O", "Malá sklenice hořčice.", false],
+          ["U", "Zlatá kancelářská sponka.", false]
+        ]
+      }
+    ];
+
+    const get = (id) => document.getElementById(id);
+    let current = 0;
+    let locked = false;
+    const letters = [];
+
+    function shuffle(items) {
+      return [...items].sort(() => Math.random() - 0.5);
+    }
+
+    function showQuestion() {
+      locked = false;
+      const q = questions[current];
+
+      get("progressText").textContent = `Otázka ${current + 1} z ${questions.length}`;
+      get("scoreText").textContent = `Tajenka: ${letters.length} / ${questions.length}`;
+      get("progressBar").style.width = `${letters.length / questions.length * 100}%`;
+      get("questionKicker").textContent = q.place;
+      get("questionText").textContent = q.text;
+      get("feedback").textContent = "";
+      get("nextQuestion").classList.remove("show");
+
+      const answers = get("answers");
+      answers.replaceChildren();
+
+      shuffle(q.choices).forEach(([letter, text, correct]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer";
+        button.innerHTML = `<span class="letter">${letter}</span><span></span>`;
+        button.querySelector("span:last-child").textContent = text;
+        button.addEventListener("click", () => chooseAnswer(button, correct, letter));
+        answers.append(button);
+      });
+    }
+
+    function chooseAnswer(button, correct, letter) {
+      if (locked) return;
+
+      if (!correct) {
+        button.classList.add("wrong");
+        button.disabled = true;
+        get("feedback").textContent = "Tohle písmenko tajenku neposune. Zkus jinou možnost!";
+        return;
+      }
+
+      locked = true;
+      button.classList.add("correct");
+      letters.push(letter);
+      get("scoreText").textContent = `Tajenka: ${letters.length} / ${questions.length}`;
+      get("progressBar").style.width = `${letters.length / questions.length * 100}%`;
+      get("feedback").textContent = `Správně! Do tajenky patří ${letter}.`;
+
+      [...get("answers").children].forEach((item) => item.disabled = true);
+
+      const next = get("nextQuestion");
+      next.textContent = current === questions.length - 1
+        ? "Složit tajenku →"
+        : "Další otázka →";
+      next.classList.add("show");
+    }
+
+    get("nextQuestion").addEventListener("click", () => {
+      current++;
+
+      if (current < questions.length) {
+        showQuestion();
+        get("questionText").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      get("quiz").hidden = true;
+      get("progressText").textContent = "Kvíz hotový!";
+      get("progressBar").style.width = "100%";
+
+      get("slots").replaceChildren(...letters.map((letter) => {
+        const slot = document.createElement("span");
+        slot.className = "slot";
+        slot.textContent = letter;
+        return slot;
+      }));
+
+      get("wordArea").classList.add("show");
+      get("wordArea").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    get("secretForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const answer = get("secretInput").value
+        .trim()
+        .toLocaleUpperCase("cs-CZ")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+      if (answer === "VYSEHRAD") {
+        get("secretFeedback").textContent =
+          "Jo! Tajenka je Vyšehrad. Vánoční mise pokračuje! ✨";
+        get("secretFeedback").style.color = "#9ee3ad";
+        get("nextPage").classList.add("show");
+      } else {
+        get("secretFeedback").textContent =
+          "Ještě ne. Mrkněte na písmena dole a zkuste to znovu.";
+        get("secretFeedback").style.color = "#ffc0a8";
+        get("nextPage").classList.remove("show");
+      }
+    });
+
+    showQuestion();
+  </script>
+</body>
+</html>
