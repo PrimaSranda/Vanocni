@@ -117,8 +117,14 @@
     .bulb:nth-of-type(3n) { animation-delay: 1.1s; }
 
     @keyframes glow {
-      from { opacity: .68; filter: drop-shadow(0 0 2px currentColor); }
-      to { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+      from {
+        opacity: .68;
+        filter: drop-shadow(0 0 2px currentColor);
+      }
+      to {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px currentColor);
+      }
     }
 
     .content {
@@ -285,7 +291,10 @@
 
     @keyframes tree-blink {
       from { opacity: .72; }
-      to { opacity: 1; filter: drop-shadow(0 0 7px #ffe58d); }
+      to {
+        opacity: 1;
+        filter: drop-shadow(0 0 7px #ffe58d);
+      }
     }
 
     .stamp {
@@ -317,6 +326,44 @@
       color: #b55242;
       font-size: 1.2rem;
     }
+
+    .elves {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .elf {
+      position: absolute;
+      width: clamp(52px, 6vw, 82px);
+      height: auto;
+      max-height: 120px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 8px #061d1866);
+      transform: rotate(var(--tilt, 0deg));
+      animation: elf-bob 3.8s ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes elf-bob {
+      50% { translate: 0 -6px; }
+    }
+
+    .elf:nth-child(2n) { animation-duration: 4.4s; }
+    .elf:nth-child(3n) { animation-duration: 3.4s; }
+
+    .elf.es { left: 0; top: 44%; --tilt: -7deg; }
+    .elf.hh { left: 10%; top: 76%; --tilt: 6deg; }
+    .elf.is { left: 14%; top: 29%; --tilt: -5deg; }
+    .elf.it { left: 25%; top: 87%; --tilt: 4deg; }
+    .elf.mh { right: 24%; top: 86%; --tilt: -5deg; }
+    .elf.mk { right: 0; top: 61%; --tilt: 7deg; }
+    .elf.mn { right: 10%; top: 35%; --tilt: 5deg; }
+    .elf.pm { left: 1%; top: 18%; --tilt: -6deg; }
+    .elf.ps { right: 17%; top: 17%; --tilt: 6deg; }
+    .elf.sk { left: 3%; top: 84%; --tilt: -4deg; }
+    .elf.ss { right: 6%; top: 84%; --tilt: 4deg; }
 
     .footer-note {
       position: absolute;
@@ -387,6 +434,19 @@
       .tree { width: min(100%, 440px); }
       .stamp { right: 8%; bottom: 8%; width: 94px; height: 94px; font-size: .82rem; }
 
+      .elf { width: clamp(48px, 9vw, 66px); }
+      .elf.es { left: 0; top: 42%; }
+      .elf.hh { left: 12%; top: 80%; }
+      .elf.is { left: 1%; top: 24%; }
+      .elf.it { left: 29%; top: 88%; }
+      .elf.mh { right: 28%; top: 86%; }
+      .elf.mk { right: 0; top: 61%; }
+      .elf.mn { right: 1%; top: 34%; }
+      .elf.pm { left: 19%; top: 12%; }
+      .elf.ps { right: 19%; top: 12%; }
+      .elf.sk { left: 0; top: 69%; }
+      .elf.ss { right: 8%; top: 81%; }
+
       .footer-note {
         right: 0;
         bottom: 19px;
@@ -400,12 +460,7 @@
       .hero::before { inset: 10px; border-radius: 15px; }
       .light-string, .light-string svg { height: 66px; }
       .content { width: 100%; }
-
-      .overline {
-        font-size: .66rem;
-        letter-spacing: .16em;
-      }
-
+      .overline { font-size: .66rem; letter-spacing: .16em; }
       h1 { font-size: clamp(3rem, 14vw, 4.5rem); }
 
       .intro {
@@ -417,10 +472,24 @@
       .actions { flex-direction: column; gap: 13px; }
       .button { width: min(100%, 290px); min-height: 52px; }
       .small-note { font-size: .8rem; }
-      .art { min-height: 330px; margin-top: -2px; }
+      .art { min-height: 390px; margin-top: -2px; }
       .tree { width: min(112%, 380px); }
       .stamp { right: 0; bottom: 5%; width: 79px; height: 79px; font-size: .71rem; }
       .stamp::before { top: 6px; font-size: 1rem; }
+
+      .elf { width: clamp(42px, 13vw, 54px); max-height: 78px; }
+      .elf.es { left: -1%; top: 45%; }
+      .elf.hh { left: 13%; top: 80%; }
+      .elf.is { left: -1%; top: 26%; }
+      .elf.it { left: 25%; top: 87%; }
+      .elf.mh { right: 26%; top: 87%; }
+      .elf.mk { right: -1%; top: 58%; }
+      .elf.mn { right: -1%; top: 31%; }
+      .elf.pm { left: 16%; top: 11%; }
+      .elf.ps { right: 16%; top: 11%; }
+      .elf.sk { left: 0; top: 68%; }
+      .elf.ss { right: 7%; top: 79%; }
+
       .footer-note { font-size: .7rem; }
       .next { min-height: 250px; padding: 54px 22px; }
     }
@@ -594,10 +663,26 @@
           </svg>
 
           <div class="stamp">Krásné<br>svátky!</div>
+
+          <div class="elves" aria-label="Vánoční skřítci">
+            <img class="elf es" src="ES.png" alt="Skřítek ES" loading="lazy">
+            <img class="elf hh" src="HH.png" alt="Skřítek HH" loading="lazy">
+            <img class="elf is" src="IS.png" alt="Skřítek IS" loading="lazy">
+            <img class="elf it" src="IT.png" alt="Skřítek IT" loading="lazy">
+            <img class="elf mh" src="MH.png" alt="Skřítek MH" loading="lazy">
+            <img class="elf mk" src="MK.png" alt="Skřítek MK" loading="lazy">
+            <img class="elf mn" src="MN.png" alt="Skřítek MN" loading="lazy">
+            <img class="elf pm" src="PM.png" alt="Skřítek PM" loading="lazy">
+            <img class="elf ps" src="PS.png" alt="Skřítek PS" loading="lazy">
+            <img class="elf sk" src="SK.png" alt="Skřítek SK" loading="lazy">
+            <img class="elf ss" src="SS.png" alt="Skřítek SS" loading="lazy">
+          </div>
         </div>
       </div>
 
-      <p class="footer-note">Vánoční Primasranda <span aria-hidden="true">✦</span> s úsměvem pro všechny</p>
+      <p class="footer-note">
+        Vánoční Primasranda <span aria-hidden="true">✦</span> s úsměvem pro všechny
+      </p>
     </section>
 
     <section class="next" id="zacatek">
