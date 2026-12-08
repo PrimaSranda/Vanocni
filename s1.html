@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f29">
+  <title>Vaše první překvapení</title>
+  <style>
+    :root {
+      --forest: #102f29;
+      --cream: #fff6e6;
+      --gold: #f7cb75;
+      --text: #e8eee3;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--cream);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 34%, #27634b 0, transparent 43%),
+        linear-gradient(145deg, #102d28, #17473b 55%, #102f29);
+      overflow-x: hidden;
+    }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      padding: 82px 20px 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .page::before {
+      content: "";
+      position: fixed;
+      inset: 14px;
+      z-index: -1;
+      border: 1px solid #f7cb7540;
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .snow {
+      position: fixed;
+      inset: -20% 0 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .75;
+      background-image:
+        radial-gradient(2px 2px at 10% 12%, #fff 98%, transparent),
+        radial-gradient(3px 3px at 26% 62%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 52% 32%, #fff 98%, transparent),
+        radial-gradient(3px 3px at 75% 73%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 91% 21%, #fff 98%, transparent);
+      background-size: 300px 270px;
+      animation: snowfall 24s linear infinite;
+    }
+
+    @keyframes snowfall {
+      to { transform: translateY(270px); }
+    }
+
+    .lights {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58px;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+    }
+
+    .lights::before {
+      content: "";
+      position: absolute;
+      top: -34px;
+      left: -4%;
+      width: 108%;
+      height: 75px;
+      border-bottom: 2px solid #c9ab72;
+      border-radius: 0 0 50% 50%;
+    }
+
+    .light {
+      position: relative;
+      z-index: 1;
+      width: 13px;
+      height: 18px;
+      margin-top: 31px;
+      border-radius: 45%;
+      background: var(--color);
+      box-shadow: 0 0 12px 3px color-mix(in srgb, var(--color), transparent 35%);
+      animation: twinkle 1.7s ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .light::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 4px;
+      width: 6px;
+      height: 5px;
+      border-radius: 2px 2px 0 0;
+      background: #c9ab72;
+    }
+
+    @keyframes twinkle {
+      to { filter: brightness(1.5); opacity: .72; }
+    }
+
+    .eyebrow {
+      margin: 16px 0 10px;
+      color: #d7e5d7;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      color: var(--gold);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      font-weight: 600;
+      letter-spacing: -.04em;
+      line-height: 1.02;
+      text-shadow: 0 3px 0 #9c6a22, 0 8px 30px #f7cb754c;
+      text-wrap: balance;
+    }
+
+    .instruction {
+      margin: 18px 0 0;
+      color: var(--text);
+      font-size: clamp(1rem, 2.4vw, 1.2rem);
+    }
+
+    .gift-button {
+      position: relative;
+      width: 230px;
+      height: 225px;
+      margin: 24px auto 16px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .gift-button:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 7px;
+      border-radius: 20px;
+    }
+
+    .gift-glow {
+      position: absolute;
+      inset: 22px 4px 18px;
+      border-radius: 50%;
+      background: #f7cb7540;
+      filter: blur(26px);
+      animation: gift-glow 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes gift-glow {
+      to { opacity: .45; transform: scale(1.14); }
+    }
+
+    .gift-box {
+      position: absolute;
+      left: 25px;
+      bottom: 20px;
+      width: 180px;
+      height: 127px;
+      overflow: hidden;
+      border: 2px solid #ffdf97;
+      border-radius: 8px 8px 16px 16px;
+      background: linear-gradient(100deg, #e95049, #f97961 48%, #dc463e);
+      box-shadow: 0 18px 28px #061d1870, inset 0 2px 8px #fff5;
+      transition: transform .5s ease;
+    }
+
+    .gift-box::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 72px;
+      width: 34px;
+      background: linear-gradient(90deg, #f3c76c, #ffe7a2, #e9af48);
+      box-shadow: 0 0 13px #ffe4a966;
+    }
+
+    .gift-lid {
+      position: absolute;
+      z-index: 2;
+      left: 14px;
+      bottom: 139px;
+      width: 202px;
+      height: 41px;
+      border: 2px solid #ffe7ad;
+      border-radius: 9px;
+      background: linear-gradient(100deg, #f56c5a, #ff9174 50%, #e65348);
+      box-shadow: 0 8px 16px #061d1866, inset 0 2px 5px #fff7;
+      transform-origin: 12% 100%;
+      transition: transform .65s cubic-bezier(.2,.8,.25,1), opacity .4s ease;
+    }
+
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      left: 82px;
+      top: 0;
+      width: 34px;
+      height: 100%;
+      background: linear-gradient(90deg, #f3c76c, #ffe7a2, #e9af48);
+    }
+
+    .bow {
+      position: absolute;
+      left: 50%;
+      bottom: 28px;
+      width: 78px;
+      height: 48px;
+      transform: translateX(-50%);
+    }
+
+    .bow::before,
+    .bow::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      width: 37px;
+      height: 28px;
+      border: 7px solid #f7cb75;
+      border-radius: 50% 50% 8px 50%;
+      box-shadow: 0 0 12px #f7cb7566;
+    }
+
+    .bow::before { left: 1px; transform: rotate(28deg); }
+    .bow::after { right: 1px; transform: scaleX(-1) rotate(28deg); }
+
+    .bow-knot {
+      position: absolute;
+      top: 19px;
+      left: 34px;
+      z-index: 1;
+      width: 14px;
+      height: 16px;
+      border-radius: 5px;
+      background: #ffe29a;
+    }
+
+    .gift-caption {
+      position: absolute;
+      right: 0;
+      bottom: -3px;
+      left: 0;
+      color: var(--gold);
+      font-size: .83rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .gift-button:hover .gift-box { transform: translateY(-5px); }
+    .gift-button.opened { cursor: default; }
+
+    .gift-button.opened .gift-lid {
+      opacity: 0;
+      transform: translate(-15px, -100px) rotate(-28deg);
+    }
+
+    .gift-button.opened .gift-box { transform: scale(.94); }
+    .gift-button.opened .gift-caption { opacity: 0; }
+
+    .reveal,
+    .continuation {
+      width: min(760px, 100%);
+      display: grid;
+      justify-items: center;
+      opacity: 0;
+      transform: translateY(18px);
+      max-height: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transition: opacity .7s ease, transform .7s ease, max-height .7s ease;
+    }
+
+    .reveal.visible,
+    .continuation.visible {
+      max-height: 1000px;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .message {
+      max-width: 720px;
+      margin: 10px 0 18px;
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 4vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.25;
+      text-shadow: 0 3px 18px #0005;
+      text-wrap: balance;
+    }
+
+    .it-elf {
+      width: min(190px, 42vw);
+      max-height: 260px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px #061d1866);
+      animation: elf-enter .7s ease both;
+    }
+
+    @keyframes elf-enter {
+      from { opacity: 0; transform: translateY(16px) scale(.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .continuation {
+      margin-top: 22px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+      gap: clamp(14px, 5vw, 50px);
+    }
+
+    .continuation img {
+      width: min(180px, 38vw);
+      max-height: 240px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px #061d1866);
+      animation: elf-enter .7s ease both;
+    }
+
+    .continuation img:nth-child(2) { animation-delay: .16s; }
+
+    .next-button {
+      grid-column: 1 / -1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 54px;
+      margin: 12px 0 0;
+      padding: 0 26px;
+      color: #233b30;
+      background: var(--gold);
+      border: 1px solid #ffe3a3;
+      border-radius: 999px;
+      box-shadow: 0 8px 26px #f7cb7533;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .next-button:hover {
+      transform: translateY(-3px);
+      background: #ffdc96;
+    }
+
+    .next-button:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 70px 18px 48px; }
+      .page::before { inset: 9px; border-radius: 14px; }
+      .lights { height: 48px; }
+      .light { width: 10px; height: 14px; margin-top: 28px; }
+      .eyebrow { margin-top: 22px; font-size: .68rem; letter-spacing: .16em; }
+      h1 { font-size: clamp(2.7rem, 11vw, 4.3rem); }
+      .instruction { max-width: 290px; line-height: 1.5; }
+      .gift-button { width: 205px; height: 205px; margin-top: 18px; }
+      .gift-box { left: 24px; width: 157px; height: 111px; bottom: 19px; }
+      .gift-box::before { left: 62px; width: 31px; }
+      .gift-lid { left: 13px; bottom: 122px; width: 179px; height: 37px; }
+      .gift-lid::before { left: 72px; width: 31px; }
+      .bow { bottom: 24px; }
+      .message { font-size: clamp(1.4rem, 7vw, 2rem); }
+      .continuation { gap: 10px; margin-top: 18px; }
+      .continuation img { width: min(145px, 41vw); max-height: 190px; }
+      .next-button { width: min(100%, 310px); padding: 0 18px; font-size: .95rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="snow" aria-hidden="true"></div>
+
+    <div class="lights" aria-hidden="true">
+      <span class="light" style="--color:#ef6255;--delay:.1s"></span>
+      <span class="light" style="--color:#f7cb75;--delay:.5s"></span>
+      <span class="light" style="--color:#8acb91;--delay:.9s"></span>
+      <span class="light" style="--color:#78c7e8;--delay:.3s"></span>
+      <span class="light" style="--color:#f7cb75;--delay:.7s"></span>
+      <span class="light" style="--color:#ef6255;--delay:.2s"></span>
+      <span class="light" style="--color:#8acb91;--delay:.8s"></span>
+      <span class="light" style="--color:#f7cb75;--delay:.4s"></span>
+    </div>
+
+    <p class="eyebrow">Jedno malé vánoční překvapení</p>
+    <h1>Vaše první překvapení</h1>
+    <p class="instruction" id="gift-instruction">
+      Klikněte na svítící dárek a otevřete ho.
+    </p>
+
+    <button
+      class="gift-button"
+      id="giftButton"
+      type="button"
+      aria-label="Otevřít vánoční dárek"
+      aria-expanded="false"
+      aria-controls="surprise"
+    >
+      <span class="gift-glow" aria-hidden="true"></span>
+      <span class="gift-box" aria-hidden="true"></span>
+      <span class="gift-lid" aria-hidden="true">
+        <span class="bow" aria-hidden="true">
+          <span class="bow-knot"></span>
+        </span>
+      </span>
+      <span class="gift-caption" aria-hidden="true">Klikni a otevři</span>
+    </button>
+
+    <section class="reveal" id="surprise" aria-live="polite" aria-hidden="true">
+      <p class="message">
+        Tak, když už jsme v kanclu, padejte zpátky makat!<br>
+        Tím končí naše vánoční zábava.
+      </p>
+      <img class="it-elf" src="IT2.png" alt="Vánoční skřítek IT">
+    </section>
+
+    <section
+      class="continuation"
+      id="continuation"
+      aria-label="Pokračování překvapení"
+      aria-hidden="true"
+    >
+      <img src="SK1.png" alt="Vánoční skřítek SK">
+      <img src="ES1.png" alt="Vánoční skřítek ES">
+      <a class="next-button" href="s2.html">
+        Ale kdeže, jdeme dál! <span aria-hidden="true">→</span>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    const giftButton = document.getElementById("giftButton");
+    const surprise = document.getElementById("surprise");
+    const continuation = document.getElementById("continuation");
+    const instruction = document.getElementById("gift-instruction");
+
+    giftButton.addEventListener("click", () => {
+      if (giftButton.classList.contains("opened")) return;
+
+      giftButton.classList.add("opened");
+      giftButton.setAttribute("aria-expanded", "true");
+      giftButton.disabled = true;
+      instruction.textContent = "Překvapení právě dorazilo…";
+      surprise.classList.add("visible");
+      surprise.setAttribute("aria-hidden", "false");
+
+      window.setTimeout(() => {
+        continuation.classList.add("visible");
+        continuation.setAttribute("aria-hidden", "false");
+        instruction.textContent = "Počkat… to ještě není všechno!";
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
