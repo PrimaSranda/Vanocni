@@ -28,12 +28,14 @@
     @keyframes float-flipped{50%{transform:scaleX(-1) translateY(-9px) rotate(1deg)}}
     .card{min-width:0;padding:clamp(20px,4vw,36px);border:1px solid #f6d17c70;border-radius:24px;background:linear-gradient(145deg,#104333ed,#092b25f2);box-shadow:0 22px 65px #031b1690,inset 0 1px #ffffff18}
     .poem{margin:0;color:#fff8e9;font:500 clamp(1.08rem,2.4vw,1.42rem)/1.8 Georgia,"Times New Roman",serif;white-space:pre-line;text-wrap:pretty}
-    .hint{width:fit-content;max-width:100%;margin:22px auto 0;border:1px solid #f6d17c65;border-radius:14px;background:#ffffff0b;text-align:left}
-    .hint summary{padding:12px 16px;color:var(--gold);font-weight:bold;cursor:pointer}
-    .hint-content{padding:0 18px 17px;color:#e3eadf;line-height:1.55}
-    .hint-content p{margin:0 0 10px;color:#f4d995;font-weight:bold}
-    .hint-content ol{margin:0;padding-left:22px}
-    .hint-content li{padding:3px 0}
+    .hint{width:min(560px,100%);margin:22px auto 0;padding:15px;border:1px solid #f6d17c65;border-radius:14px;background:#ffffff0b;text-align:left}
+    .hint-title{margin:0 0 12px;color:var(--gold);font-weight:bold;line-height:1.4}
+    .hint-list{margin:0;padding:0 0 0 23px;color:#e3eadf;line-height:1.55}
+    .hint-list li{padding:5px 0}
+    .hint-list li[hidden]{display:none}
+    .hint-button{margin-top:12px;padding:10px 15px;border:1px solid #f6d17c80;border-radius:10px;color:#ffe9a8;background:#ffffff10;font:700 .94rem "Trebuchet MS",Arial,sans-serif;cursor:pointer}
+    .hint-button:hover{background:#ffffff20}
+    .hint-status{min-height:20px;margin:9px 0 0;color:var(--muted);font-size:.84rem}
     .answer-form{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:23px auto 0}
     .answer-input{width:min(360px,100%);min-height:50px;padding:12px 16px;border:1px solid #f6d17c88;border-radius:12px;color:#173c30;background:#fff9ed;font:700 1rem "Trebuchet MS",Arial,sans-serif;text-align:center}
     .answer-input::placeholder{color:#778477;font-weight:400}
@@ -41,9 +43,6 @@
     .check{min-height:50px;padding:12px 22px;border:0;border-radius:12px;color:#31220b;background:linear-gradient(135deg,#ffe6a2,#efbd55);box-shadow:0 8px 22px #0003;font:900 1rem "Trebuchet MS",Arial,sans-serif;cursor:pointer}
     .check:hover{filter:brightness(1.07);transform:translateY(-1px)}
     .message{min-height:28px;margin:14px 0 0;color:#ffc0a8;font-weight:bold}
-    .success{display:none;margin:17px 0 0;padding:14px;border:1px solid #80dc9b70;border-radius:14px;color:#d9ffe0;background:#174e3b;font-size:1.1rem;font-weight:bold}
-    .success.show{display:block;animation:fact-in .35s ease both}
-    @keyframes fact-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
     .bottom-elf{display:block;width:min(210px,44vw);height:clamp(150px,26vh,250px);margin:8px auto 0;object-fit:contain;filter:drop-shadow(0 10px 16px #04171180);animation:float 3.2s ease-in-out infinite;animation-delay:-1s}
     .wrong-pop{display:none;position:fixed;z-index:20;top:50%;left:50%;width:min(62vw,340px);max-height:62vh;object-fit:contain;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 12px 28px #0009)}
     .wrong-pop.show{display:block;animation:wrong-pop-in 3s ease both}
@@ -67,7 +66,6 @@
       .card{padding:18px 13px}
       .answer-form{gap:8px}
       .check{width:100%}
-      .hint-content{padding-inline:14px}
     }
 
     @media(prefers-reduced-motion:reduce){
@@ -105,17 +103,16 @@ a teď by měli skončit v odmašťovně!
 Je to kousek, tak schválně,
 čí mysl tady asi vládne?</p>
 
-        <details class="hint">
-          <summary>Nápověda</summary>
-          <div class="hint-content">
-            <p>V případě vánočních světýlek na mozku:</p>
-            <ol>
-              <li>Dominantou je secesní Fantova budova.</li>
-              <li>Stavět se začalo roku 1869. Zakázku získali architekti Josef Ignác Ullmann a jeho švagr Antonín Barvitius.</li>
-              <li>Vláčky, tů tů.</li>
-            </ol>
-          </div>
-        </details>
+        <section class="hint" aria-label="Postupné nápovědy">
+          <p class="hint-title">V případě vánočních světýlek na mozku</p>
+          <ol class="hint-list" id="hintList">
+            <li hidden>Dominantou je secesní Fantova budova.</li>
+            <li hidden>Stavět se začalo roku 1869. Zakázku získali architekti Josef Ignác Ullmann a jeho švagr Antonín Barvitius.</li>
+            <li hidden>Vláčky, tů tů.</li>
+          </ol>
+          <button class="hint-button" id="hintButton" type="button">Ukázat první nápovědu</button>
+          <p class="hint-status" id="hintStatus" aria-live="polite"></p>
+        </section>
 
         <form class="answer-form" id="answerForm">
           <input class="answer-input" id="answerInput" type="text" autocomplete="off" placeholder="Napište, kam máte namířeno…" aria-label="Odpověď na hádanku">
@@ -123,7 +120,6 @@ Je to kousek, tak schválně,
         </form>
 
         <p class="message" id="message" aria-live="polite"></p>
-        <div class="success" id="success" aria-live="polite">Správně! Další destinace je HLAVNÍ NÁDRAŽÍ 🚂</div>
       </div>
 
       <img class="elf right" src="TN1.png" alt="Vánoční skřítek TN">
@@ -133,12 +129,32 @@ Je to kousek, tak schválně,
 
   <script>
     let wrongPopTimer;
+    let shownHints = 0;
+
+    document.getElementById("hintButton").addEventListener("click", () => {
+      const hints = document.querySelectorAll("#hintList li");
+      if (shownHints >= hints.length) return;
+
+      hints[shownHints].hidden = false;
+      shownHints++;
+
+      if (shownHints < hints.length) {
+        document.getElementById("hintButton").textContent = "Ukázat další nápovědu";
+        document.getElementById("hintStatus").textContent =
+          `Zobrazená nápověda ${shownHints} ze ${hints.length}`;
+      } else {
+        document.getElementById("hintButton").hidden = true;
+        document.getElementById("hintStatus").textContent =
+          "Všechny nápovědy odhaleny. Teď už to musí cvaknout!";
+      }
+    });
 
     function showWrongPop() {
       const image = document.getElementById("wrongPop");
       image.classList.remove("show");
       void image.offsetWidth;
       image.classList.add("show");
+
       clearTimeout(wrongPopTimer);
       wrongPopTimer = setTimeout(() => image.classList.remove("show"), 3000);
     }
@@ -155,7 +171,6 @@ Je to kousek, tak schválně,
       if (answer === "HLAVNADRAZI") {
         window.location.href = "s5.html";
       } else {
-        document.getElementById("success").classList.remove("show");
         document.getElementById("message").textContent = "To není ono… zkus to znovu!";
         showWrongPop();
       }
