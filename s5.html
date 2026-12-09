@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3028">
+  <title>Další destinace | PrimaSranda</title>
+  <style>
+    :root{--gold:#f6d17c;--cream:#fff8e9;--muted:#c8d8ca}
+    *{box-sizing:border-box}
+    html{min-width:320px;scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--cream);font-family:"Trebuchet MS",Arial,sans-serif;background:radial-gradient(ellipse at 50% 25%,#1d674e 0,transparent 46%),linear-gradient(145deg,#082720,#104336 58%,#092a24)}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),radial-gradient(3px 3px at 82% 25%,#fff 98%,transparent),radial-gradient(2px 2px at 37% 76%,#fff 98%,transparent),radial-gradient(2px 2px at 68% 63%,#fff 98%,transparent);background-size:230px 260px;animation:snow 16s linear infinite}
+    @keyframes snow{to{background-position:0 260px}}
+
+    .lights{height:48px;display:flex;justify-content:space-around;position:relative;z-index:1;pointer-events:none}
+    .lights::before{content:"";position:absolute;top:-35px;left:-4%;width:108%;height:68px;border-bottom:2px solid #d5bd85;border-radius:0 0 50% 50%}
+    .bulb{position:relative;width:12px;height:17px;margin-top:22px;border-radius:45%;background:var(--c);box-shadow:0 0 12px 4px color-mix(in srgb,var(--c),transparent 42%);animation:glow 1.4s ease-in-out infinite alternate;animation-delay:var(--d)}
+    .bulb::before{content:"";position:absolute;top:-3px;left:4px;width:5px;height:4px;background:#d9c995}
+    @keyframes glow{to{filter:brightness(1.7);transform:scale(1.13)}}
+
+    .page{position:relative;z-index:1;width:min(1120px,100%);margin:0 auto;padding:24px 20px 36px;text-align:center}
+    .eyebrow{margin:0 0 10px;color:#d9e5d8;font-size:.76rem;font-weight:bold;letter-spacing:.2em;text-transform:uppercase}
+    h1{margin:0;color:var(--gold);font:600 clamp(2.4rem,7vw,5.3rem)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.035em;text-shadow:0 3px 0 #805d22,0 8px 26px #f6d17c45}
+
+    .stage{margin:22px auto 0;display:grid;grid-template-columns:86px minmax(0,760px) 86px;grid-template-areas:"top top top" "left center right" "bottom bottom bottom";align-items:center;justify-content:center;gap:12px 14px}
+    .elf-row{display:flex;align-items:center;justify-content:space-evenly;gap:clamp(8px,4vw,48px);min-width:0}
+    .elf-row.top{grid-area:top}
+    .elf-row.bottom{grid-area:bottom}
+    .elf-row img,.elf-side img{display:block;width:clamp(48px,8vw,82px);height:clamp(70px,12vw,120px);object-fit:contain;filter:drop-shadow(0 8px 12px #04171180);animation:float 3s ease-in-out infinite}
+    .elf-row img:nth-child(even),.elf-side img:nth-child(even){animation-delay:-1.5s}
+    .elf-side{display:flex;flex-direction:column;align-items:center;justify-content:space-around;align-self:stretch;gap:22px;padding:8px 0}
+    .elf-side.left{grid-area:left}
+    .elf-side.right{grid-area:right}
+    .elf-side img{width:clamp(58px,7vw,82px);height:clamp(100px,18vw,170px)}
+    .elf-side.right img:nth-child(odd){transform:scaleX(-1)}
+    .elf-side.right img:nth-child(even){transform:scaleX(-1);animation-name:float-flipped}
+    @keyframes float{50%{transform:translateY(-8px) rotate(1deg)}}
+    @keyframes float-flipped{50%{transform:scaleX(-1) translateY(-8px) rotate(1deg)}}
+
+    .card{grid-area:center;min-width:0;padding:clamp(22px,4vw,40px);border:1px solid #f6d17c70;border-radius:24px;background:linear-gradient(145deg,#104333ed,#092b25f2);box-shadow:0 22px 65px #031b1690,inset 0 1px #ffffff18}
+    .card p{margin:0 0 20px;color:#e5eee2;font-size:clamp(1rem,2.4vw,1.2rem);line-height:1.55}
+    .button{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:52px;padding:12px 24px;border:1px solid #fff0b8;border-radius:999px;color:#39270a;background:linear-gradient(135deg,#ffe9a8,#edb94e);box-shadow:0 10px 24px #0004;font:900 1.05rem "Trebuchet MS",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:transform .18s ease,filter .18s ease;-webkit-tap-highlight-color:transparent}
+    .button:hover,.button:focus-visible{transform:translateY(-2px);filter:brightness(1.07);outline:3px solid #fff4d680;outline-offset:3px}
+
+    .qr-area{display:none;margin:24px auto 0;animation:appear .4s ease both}
+    .qr-area.show{display:block}
+    @keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .qr-title{margin:0 0 14px!important;color:var(--gold)!important;font-weight:bold}
+    .qr-paper{display:grid;place-items:center;width:min(340px,100%);min-height:180px;margin:0 auto 18px;padding:16px;border:1px solid #fff;border-radius:16px;background:#fff;box-shadow:0 12px 34px #0005}
+    .qr-paper img{display:block;width:min(100%,300px);height:auto;max-height:300px;object-fit:contain;image-rendering:pixelated}
+    .arrived{display:none;margin:8px auto 0}
+    .arrived.show{display:inline-flex}
+    .arrived-note{display:none;margin:10px 0 0!important;color:var(--muted)!important;font-size:.9rem!important}
+    .arrived-note.show{display:block}
+
+    @media(max-width:680px){
+      .page{padding:18px 12px 28px}
+      .stage{grid-template-columns:48px minmax(0,1fr) 48px;gap:8px 5px;margin-top:18px}
+      .card{padding:22px 14px}
+      .elf-row{gap:4px}
+      .elf-row img{width:clamp(42px,11vw,65px);height:clamp(62px,17vw,95px)}
+      .elf-side{gap:16px}
+      .elf-side img{width:46px;height:clamp(82px,24vw,125px)}
+      .button{width:min(100%,290px)}
+      .qr-paper{width:min(300px,100%);min-height:150px;padding:12px}
+      .qr-paper img{width:min(100%,260px);max-height:260px}
+    }
+
+    @media(max-width:370px){
+      .stage{grid-template-columns:38px minmax(0,1fr) 38px;gap:6px 3px}
+      .elf-side img{width:38px}
+      .card{padding:20px 12px}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="lights" aria-hidden="true">
+    <i class="bulb" style="--c:#f66b58;--d:-.2s"></i>
+    <i class="bulb" style="--c:#f3d16f;--d:-.7s"></i>
+    <i class="bulb" style="--c:#72d3a4;--d:-1.1s"></i>
+    <i class="bulb" style="--c:#76c8f2;--d:-.4s"></i>
+    <i class="bulb" style="--c:#f66b58;--d:-1.4s"></i>
+    <i class="bulb" style="--c:#f3d16f;--d:-.9s"></i>
+    <i class="bulb" style="--c:#72d3a4;--d:-.3s"></i>
+    <i class="bulb" style="--c:#76c8f2;--d:-1.6s"></i>
+  </div>
+
+  <main class="page">
+    <p class="eyebrow">PrimaSranda • Vánoční mise 05</p>
+    <h1>Tak super, dojeli jste!</h1>
+
+    <section class="stage" aria-label="Další vánoční zastávka">
+      <div class="elf-row top" aria-hidden="true">
+        <img src="SK2.png" alt="">
+        <img src="ES2.png" alt="">
+        <img src="SK2.png" alt="">
+        <img src="ES2.png" alt="">
+        <img src="SK2.png" alt="">
+      </div>
+
+      <div class="elf-side left" aria-hidden="true">
+        <img src="ES2.png" alt="">
+        <img src="SK2.png" alt="">
+      </div>
+
+      <section class="card">
+        <p>Klikněte a podívejte se, kam vede další stopa.</p>
+        <button class="button" id="showQr" type="button">Kam dál? <span aria-hidden="true">→</span></button>
+
+        <div class="qr-area" id="qrArea" aria-live="polite">
+          <p class="qr-title">Naskenujte QR kód a vyrazte dál!</p>
+
+          <div class="qr-paper">
+            <img src="qr.png" alt="QR kód s další stopou">
+          </div>
+
+          <p class="arrived-note" id="arrivedNote">Až dorazíte, klikněte sem:</p>
+          <a class="button arrived" id="arrivedButton" href="s6.html">Jsme na místě <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <div class="elf-side right" aria-hidden="true">
+        <img src="SK2.png" alt="">
+        <img src="ES2.png" alt="">
+      </div>
+
+      <div class="elf-row bottom" aria-hidden="true">
+        <img src="ES2.png" alt="">
+        <img src="SK2.png" alt="">
+        <img src="ES2.png" alt="">
+        <img src="SK2.png" alt="">
+        <img src="ES2.png" alt="">
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("showQr").addEventListener("click", () => {
+      document.getElementById("qrArea").classList.add("show");
+      document.getElementById("arrivedButton").classList.add("show");
+      document.getElementById("arrivedNote").classList.add("show");
+      document.getElementById("showQr").hidden = true;
+      document.getElementById("qrArea").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    });
+  </script>
+</body>
+</html>
