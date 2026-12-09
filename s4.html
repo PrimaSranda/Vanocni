@@ -42,12 +42,15 @@
     .check{min-height:50px;padding:12px 22px;border:0;border-radius:12px;color:#31220b;background:linear-gradient(135deg,#ffe6a2,#efbd55);box-shadow:0 8px 22px #0003;font:900 1rem "Trebuchet MS",Arial,sans-serif;cursor:pointer}
     .check:hover{filter:brightness(1.07);transform:translateY(-1px)}
     .message{min-height:28px;margin:14px 0 0;color:#ffc0a8;font-weight:bold}
+    .success{display:none;margin:17px 0 0;padding:14px;border:1px solid #80dc9b70;border-radius:14px;color:#d9ffe0;background:#174e3b;font-size:1.1rem;font-weight:bold}
+    .success.show{display:block;animation:fact-in .35s ease both}
+    @keyframes fact-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
     .bottom-elf{display:block;width:min(210px,44vw);height:clamp(150px,26vh,250px);margin:8px auto 0;object-fit:contain;filter:drop-shadow(0 10px 16px #04171180);animation:float 3.2s ease-in-out infinite;animation-delay:-1s}
     .wrong-pop{display:none;position:fixed;z-index:20;top:50%;left:50%;width:min(62vw,340px);max-height:62vh;object-fit:contain;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 12px 28px #0009)}
     .wrong-pop.show{display:block;animation:wrong-pop-in 3s ease both}
     @keyframes wrong-pop-in{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(-12deg)}10%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(5deg)}18%{transform:translate(-50%,-50%) scale(1) rotate(-3deg)}25%,82%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(.8) rotate(8deg)}}
     @media(max-width:760px){.page{padding:18px 14px 28px}.stage{grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.elf{grid-row:1;width:min(34vw,130px);height:125px}.elf.left{justify-self:end}.elf.right{justify-self:start}.card{grid-column:1/-1;grid-row:2;padding:20px 16px}.bottom-elf{grid-column:1/-1;grid-row:3;height:clamp(145px,24vh,210px);margin-top:0}.poem{font-size:clamp(1rem,4vw,1.2rem)}.answer-form{margin-top:18px}.hint{margin-top:17px}}
-    @media(max-width:390px){.page{padding-inline:10px}.card{padding:18px 13px}.answer-form{gap:8px}.check{width:100%}}
+    @media(max-width:390px){.page{padding-inline:10px}.card{padding:18px 13px}.answer-form{gap:8px}.check{width:100%}.hint-content{padding-inline:14px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
 </head>
@@ -96,6 +99,7 @@ Je to kousek, tak schválně,
         </form>
 
         <p class="message" id="message" aria-live="polite"></p>
+        <div class="success" id="success" aria-live="polite">Správně! Další destinace je HLAVNÍ NÁDRAŽÍ 🚂</div>
       </div>
 
       <img class="elf right" src="TN1.png" alt="Vánoční skřítek TN">
@@ -124,7 +128,6 @@ Je to kousek, tak schválně,
       image.classList.remove("show");
       void image.offsetWidth;
       image.classList.add("show");
-
       clearTimeout(wrongPopTimer);
       wrongPopTimer = setTimeout(() => image.classList.remove("show"), 3000);
     }
@@ -138,9 +141,10 @@ Je to kousek, tak schválně,
         .replace(/[^a-zA-Z]/g, "")
         .toUpperCase();
 
-      if (answer === "HLAVNI NADRAZI") {
+      if (answer === "HLAVNINADRAZI") {
         window.location.href = "s5.html";
       } else {
+        document.getElementById("success").classList.remove("show");
         document.getElementById("message").textContent = "To není ono… zkus to znovu!";
         showWrongPop();
       }
