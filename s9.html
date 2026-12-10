@@ -34,6 +34,9 @@
     @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
     .qr-paper{display:grid;place-items:center;width:min(380px,100%);min-height:180px;margin:0 auto;padding:14px;border:1px solid #fff;border-radius:16px;background:#fff;box-shadow:0 12px 34px #0006}
     .qr-paper img{display:block;width:min(100%,340px);height:auto;max-height:340px;object-fit:contain;image-rendering:pixelated}
+    .result-note{margin:12px 0 0;color:var(--muted);font-size:.95rem}
+    .hehe-wrap{width:min(420px,100%);margin:22px auto 0;border-radius:14px;overflow:hidden}
+    .hehe-wrap img{display:block;width:100%;height:auto;object-fit:contain}
     .arrived-button{margin-top:20px;text-decoration:none}
     @media(max-width:600px){
       .page{padding:18px 12px 34px}
@@ -41,7 +44,6 @@
       .answer-form{gap:9px}
       .answer-input,.answer-form .button{width:min(100%,380px)}
       .qr-paper{width:min(340px,100%);padding:10px}
-      .arrived-button{width:min(100%,320px)}
     }
     @media(prefers-reduced-motion:reduce){
       *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -76,6 +78,9 @@
       <div class="result" id="result" aria-live="polite">
         <div class="qr-paper">
           <img src="qr2.png" alt="QR kód s další destinací">
+        </div>
+        <div class="hehe-wrap">
+          <img src="hehe5.png" alt="Skřítci s hrnky svařáku">
         </div>
         <a class="button arrived-button" href="s10.html">Jsme na místě →</a>
       </div>
