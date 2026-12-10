@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3028">
+  <title>Na místě! | PrimaSranda</title>
+  <style>
+    :root{--gold:#f6d17c;--cream:#fff8e9;--muted:#c8d8ca}
+    *{box-sizing:border-box}
+    html{min-width:320px;scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--cream);font-family:"Trebuchet MS",Arial,sans-serif;background:radial-gradient(ellipse at 50% 25%,#1d674e 0,transparent 46%),linear-gradient(145deg,#082720,#104336 58%,#092a24)}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),radial-gradient(3px 3px at 82% 25%,#fff 98%,transparent),radial-gradient(2px 2px at 37% 76%,#fff 98%,transparent),radial-gradient(2px 2px at 68% 63%,#fff 98%,transparent);background-size:230px 260px;animation:snow 16s linear infinite}
+    @keyframes snow{to{background-position:0 260px}}
+    .lights{height:48px;display:flex;justify-content:space-around;position:relative;z-index:1;pointer-events:none}
+    .lights::before{content:"";position:absolute;top:-35px;left:-4%;width:108%;height:68px;border-bottom:2px solid #d5bd85;border-radius:0 0 50% 50%}
+    .bulb{position:relative;width:12px;height:17px;margin-top:22px;border-radius:45%;background:var(--c);box-shadow:0 0 12px 4px color-mix(in srgb,var(--c),transparent 42%);animation:glow 1.4s ease-in-out infinite alternate;animation-delay:var(--d)}
+    .bulb::before{content:"";position:absolute;top:-3px;left:4px;width:5px;height:4px;background:#d9c995}
+    @keyframes glow{to{filter:brightness(1.7);transform:scale(1.13)}}
+    .page{position:relative;z-index:1;width:min(1080px,100%);margin:0 auto;padding:24px 20px 44px;text-align:center}
+    .eyebrow{margin:0 0 10px;color:#d9e5d8;font-size:.76rem;font-weight:bold;letter-spacing:.2em;text-transform:uppercase}
+    h1{margin:0;color:var(--gold);font:600 clamp(2.5rem,7vw,5.2rem)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.035em;text-shadow:0 3px 0 #805d22,0 8px 26px #f6d17c45}
+    .intro{margin:12px 0 0;color:#e5eee2;font-size:clamp(1rem,2.4vw,1.2rem)}
+    .stars{position:relative;min-height:24px;margin:12px 0 0;color:#f5d276;font-size:clamp(1.4rem,4vw,2.2rem);letter-spacing:clamp(.3rem,2vw,1.5rem);text-shadow:0 0 13px #f6d17c90;white-space:nowrap;overflow:hidden}
+    .stars::before,.stars::after{content:"✡　✡　✡";position:absolute;top:50%;transform:translateY(-50%);font-size:clamp(.9rem,2.5vw,1.5rem);letter-spacing:.7rem;opacity:.8}
+    .stars::before{right:calc(50% + 150px)}.stars::after{left:calc(50% + 150px)}
+    .card{width:min(760px,100%);margin:20px auto 0;padding:clamp(20px,4vw,34px);border:1px solid #f6d17c70;border-radius:24px;background:linear-gradient(145deg,#104333ed,#092b25f2);box-shadow:0 22px 65px #031b1690,inset 0 1px #ffffff18}
+    .quiz-title{margin:0 0 8px;color:var(--gold);font:700 clamp(1.3rem,4vw,1.8rem) Georgia,"Times New Roman",serif}
+    .progress{margin:0 0 18px;color:var(--muted);font-size:.92rem}
+    .question{margin:0 auto 20px;font-size:clamp(1.05rem,3vw,1.3rem);font-weight:bold;line-height:1.55}
+    .answers{display:grid;gap:10px}
+    .answer{width:100%;min-height:50px;padding:12px 16px;border:1px solid #f6d17c55;border-radius:14px;color:var(--cream);background:#ffffff0b;font:600 1rem/1.4 "Trebuchet MS",Arial,sans-serif;text-align:left;cursor:pointer;transition:background .18s ease,transform .18s ease,border-color .18s ease;-webkit-tap-highlight-color:transparent}
+    .answer:hover:not(:disabled),.answer:focus-visible{background:#ffffff18;border-color:#f6d17c;transform:translateY(-1px);outline:2px solid #f6d17c50;outline-offset:2px}
+    .answer:disabled{cursor:default;opacity:.75}
+    .answer.correct{border-color:#71d49b;background:#1a714c}
+    .feedback{min-height:28px;margin:14px 0 0;color:#ffc0a8;font-weight:bold}
+    .button{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:52px;padding:12px 24px;border:1px solid #fff0b8;border-radius:999px;color:#39270a;background:linear-gradient(135deg,#ffe9a8,#edb94e);box-shadow:0 10px 24px #0004;font:900 1.05rem "Trebuchet MS",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:transform .18s ease,filter .18s ease;-webkit-tap-highlight-color:transparent}
+    .button:hover,.button:focus-visible{transform:translateY(-2px);filter:brightness(1.07);outline:3px solid #fff4d680;outline-offset:3px}
+    .next-question{display:none;margin:16px auto 0}.next-question.show{display:inline-flex}
+    .audio-section{display:none;width:min(760px,100%);margin:24px auto 0;padding:clamp(20px,4vw,32px);border:1px solid #f6d17c70;border-radius:24px;background:linear-gradient(145deg,#104333ed,#092b25f2);box-shadow:0 22px 65px #031b1690,inset 0 1px #ffffff18;animation:appear .5s ease both}
+    .audio-section.show{display:block}
+    @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .audio-title{margin:0 0 14px;color:var(--gold);font:700 clamp(1.3rem,4vw,1.8rem) Georgia,"Times New Roman",serif}
+    .hehe-art{display:block;width:min(190px,42vw);max-height:180px;margin:12px auto;object-fit:contain;filter:drop-shadow(0 8px 14px #0007)}
+    .hehe-art.top{margin-top:0;margin-bottom:12px}.hehe-art.bottom{margin-top:16px}
+    audio{display:block;width:min(480px,100%);margin:0 auto;accent-color:#edbd58}
+    .audio-note{margin:12px 0 0;color:var(--muted);font-size:.95rem;line-height:1.5}
+    .continue{display:none;margin:18px auto 0}.continue.show{display:inline-flex}
+    .wrong-pop{display:none;position:fixed;z-index:20;top:50%;left:50%;width:min(65vw,340px);max-height:65vh;object-fit:contain;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 12px 28px #0009)}
+    .wrong-pop.show{display:block;animation:wrong-pop-in 3s ease both}
+    @keyframes wrong-pop-in{0%{opacity:0;transform:translate(-50%,-50%) scale(.25) rotate(-12deg)}10%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(5deg)}18%{transform:translate(-50%,-50%) scale(1) rotate(-3deg)}25%,82%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(.8) rotate(8deg)}}
+    @media(max-width:600px){.page{padding:18px 12px 32px}.card{padding:21px 15px}.stars{margin-top:10px}.stars::before{right:calc(50% + 90px)}.stars::after{left:calc(50% + 90px)}.button{width:min(100%,320px)}.answer{font-size:.98rem}.audio-section{padding:22px 15px}}
+    @media(max-width:360px){.page{padding-inline:9px}.card{padding:18px 12px}.stars{letter-spacing:.3rem}.stars::before,.stars::after{letter-spacing:.4rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <img class="wrong-pop" id="wrongPop" src="hehe.png" alt="Hehe! Špatná odpověď">
+
+  <div class="lights" aria-hidden="true">
+    <i class="bulb" style="--c:#f66b58;--d:-.2s"></i>
+    <i class="bulb" style="--c:#f3d16f;--d:-.7s"></i>
+    <i class="bulb" style="--c:#72d3a4;--d:-1.1s"></i>
+    <i class="bulb" style="--c:#76c8f2;--d:-.4s"></i>
+    <i class="bulb" style="--c:#f66b58;--d:-1.4s"></i>
+    <i class="bulb" style="--c:#f3d16f;--d:-.9s"></i>
+    <i class="bulb" style="--c:#72d3a4;--d:-.3s"></i>
+    <i class="bulb" style="--c:#76c8f2;--d:-1.6s"></i>
+  </div>
+
+  <main class="page">
+    <p class="eyebrow">PrimaSranda • Vánoční mise 06</p>
+    <h1>Taaak, jste na místě!</h1>
+    <p class="intro">Rozhlédněte se kolem… a než půjdeme dál, prověříme vaše mozkové závity.</p>
+    <div class="stars" aria-label="Davidovy hvězdy" role="img">✡　✡　✡</div>
+
+    <section class="card" id="quizCard" aria-labelledby="quizTitle">
+      <h2 class="quiz-title" id="quizTitle">Mini kvíz</h2>
+      <p class="progress" id="progress">Otázka 1 z 5</p>
+      <p class="question" id="question" aria-live="polite"></p>
+      <div class="answers" id="answers"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+      <button class="button next-question" id="nextQuestion" type="button">Další otázka →</button>
+    </section>
+
+    <section class="audio-section" id="audioSection" aria-labelledby="audioTitle">
+      <h2 class="audio-title" id="audioTitle">Kvíz máte za sebou! Teď poslouchejte…</h2>
+      <img class="hehe-art top" src="hehe1.png" alt="Vánoční skřítek Hehe">
+      <audio id="recording" controls preload="metadata">
+        <source src="zid.mp3" type="audio/mpeg">
+        Váš prohlížeč neumí přehrát zvuk. Zkontrolujte soubor zid.mp3.
+      </audio>
+      <p class="audio-note" id="audioNote">Až nahrávka dohraje, objeví se tlačítko pro pokračování.</p>
+      <img class="hehe-art bottom" src="hehe1.png" alt="Skřítek Hehe poslouchá s vámi">
+      <a class="button continue" id="continueButton" href="s7.html">Jalla, mamšíchim! <span>(Tak jo, jdeme!)</span> →</a>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        text: "O kterém svátku se při čtení příběhu o Ester dělá hluk, když zazní jméno záporáka Hamana?",
+        options: ["A) Purim", "B) Chanuka", "C) Jom kipur"],
+        correct: 0
+      },
+      {
+        text: "Kolik večerů trvá Chanuka?",
+        options: ["A) Tři", "B) Osm", "C) Dvanáct"],
+        correct: 1
+      },
+      {
+        text: "K čemu slouží devátá svíčka na chanukovém svícnu?",
+        options: ["A) Je to „pomocná“ svíčka, kterou se zapalují ostatní", "B) Hlídá, aby svíčky neshořely všechny najednou", "C) Připomíná první den Vánoc"],
+        correct: 0
+      },
+      {
+        text: "Kterým směrem se píše hebrejsky?",
+        options: ["A) Zleva doprava", "B) Zprava doleva", "C) Do kruhu, když je pisatel obzvlášť kreativní"],
+        correct: 1
+      },
+      {
+        text: "Kdy podle židovského kalendáře začíná nový den?",
+        options: ["A) O půlnoci", "B) Při východu slunce", "C) Večer, po západu slunce"],
+        correct: 2
+      }
+    ];
+
+    let currentQuestion = 0;
+    let wrongPopTimer;
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const feedbackEl = document.getElementById("feedback");
+    const nextButton = document.getElementById("nextQuestion");
+
+    function renderQuestion() {
+      const item = questions[currentQuestion];
+      document.getElementById("progress").textContent = `Otázka ${currentQuestion + 1} z ${questions.length}`;
+      questionEl.textContent = item.text;
+      answersEl.replaceChildren();
+      feedbackEl.textContent = "";
+      nextButton.classList.remove("show");
+
+      item.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.textContent = option;
+        button.addEventListener("click", () => chooseAnswer(index));
+        answersEl.appendChild(button);
+      });
+    }
+
+    function showWrongPop() {
+      const image = document.getElementById("wrongPop");
+      image.classList.remove("show");
+      void image.offsetWidth;
+      image.classList.add("show");
+      clearTimeout(wrongPopTimer);
+      wrongPopTimer = setTimeout(() => image.classList.remove("show"), 3000);
+    }
+
+    function chooseAnswer(index) {
+      const item = questions[currentQuestion];
+      if (index !== item.correct) {
+        feedbackEl.textContent = "To není ono… zkuste to znovu!";
+        showWrongPop();
+        return;
+      }
+
+      answersEl.querySelectorAll(".answer").forEach((button, buttonIndex) => {
+        button.disabled = true;
+        if (buttonIndex === item.correct) button.classList.add("correct");
+      });
+      feedbackEl.textContent = "Správně! 🎉";
+
+      if (currentQuestion === questions.length - 1) {
+        document.getElementById("progress").textContent = "Hotovo! 5 z 5 🎉";
+        nextButton.textContent = "Pustit nahrávku →";
+      } else {
+        nextButton.textContent = "Další otázka →";
+      }
+      nextButton.classList.add("show");
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        renderQuestion();
+        document.getElementById("quizCard").scrollIntoView({behavior:"smooth",block:"center"});
+        return;
+      }
+      document.getElementById("quizCard").hidden = true;
+      const audioSection = document.getElementById("audioSection");
+      audioSection.classList.add("show");
+      audioSection.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+
+    document.getElementById("recording").addEventListener("ended", () => {
+      document.getElementById("continueButton").classList.add("show");
+      document.getElementById("audioNote").textContent = "Výborně. Nahrávka dohrála — můžete pokračovat.";
+      document.getElementById("continueButton").scrollIntoView({behavior:"smooth",block:"center"});
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
