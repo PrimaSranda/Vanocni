@@ -67,7 +67,7 @@
     <h1>Kam dál?</h1>
 
     <section class="card" aria-label="Hádanka o další destinaci">
-      <p class="riddle">Jakože udělali jsme cestu letem světem,<br>jaké národy však spojuje zvyk štědrovečerní večeře?<br><br>Pokud správně uhádnete, je to cíl vaší další destinace.</p>
+      <p class="riddle">Udělali jsme cestu letem světem,<br>jaké národy však spojuje zvyk štědrovečerní večeře?<br><br>Pokud správně uhádnete, je to cíl vaší další destinace.</p>
 
       <form class="answer-form" id="answerForm">
         <input class="answer-input" id="answerInput" type="text" autocomplete="off" placeholder="Napište název destinace…" aria-label="Odpověď na hádanku">
@@ -97,7 +97,7 @@
         .replace(/[^a-zA-Z]/g, "")
         .toLowerCase();
 
-      if (answer === "slovanskydum") {
+      if (answer === "slovane") {
         document.getElementById("message").textContent = "Správná odpověď! 🎉";
         document.getElementById("result").classList.add("show");
         document.getElementById("result").scrollIntoView({behavior:"smooth",block:"center"});
