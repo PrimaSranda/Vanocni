@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3028">
+  <title>Další stopa | PrimaSranda</title>
+  <style>
+    :root{--gold:#f6d17c;--cream:#fff8e9;--muted:#c8d8ca}
+    *{box-sizing:border-box}
+    html{min-width:320px;scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--cream);font-family:"Trebuchet MS",Arial,sans-serif;background:radial-gradient(ellipse at 50% 25%,#1d674e 0,transparent 46%),linear-gradient(145deg,#082720,#104336 58%,#092a24)}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),radial-gradient(3px 3px at 82% 25%,#fff 98%,transparent),radial-gradient(2px 2px at 37% 76%,#fff 98%,transparent),radial-gradient(2px 2px at 68% 63%,#fff 98%,transparent);background-size:230px 260px;animation:snow 16s linear infinite}
+    @keyframes snow{to{background-position:0 260px}}
+    .lights{height:48px;display:flex;justify-content:space-around;position:relative;z-index:1;pointer-events:none}
+    .lights::before{content:"";position:absolute;top:-35px;left:-4%;width:108%;height:68px;border-bottom:2px solid #d5bd85;border-radius:0 0 50% 50%}
+    .bulb{position:relative;width:12px;height:17px;margin-top:22px;border-radius:45%;background:var(--c);box-shadow:0 0 12px 4px color-mix(in srgb,var(--c),transparent 42%);animation:glow 1.4s ease-in-out infinite alternate;animation-delay:var(--d)}
+    .bulb::before{content:"";position:absolute;top:-3px;left:4px;width:5px;height:4px;background:#d9c995}
+    @keyframes glow{to{filter:brightness(1.7);transform:scale(1.13)}}
+    .page{position:relative;z-index:1;width:min(1120px,100%);min-height:calc(100vh - 48px);margin:0 auto;padding:24px 20px 40px;text-align:center}
+    .eyebrow{margin:0 0 10px;color:#d9e5d8;font-size:.76rem;font-weight:bold;letter-spacing:.2em;text-transform:uppercase}
+    h1{margin:0;color:var(--gold);font:600 clamp(2.4rem,7vw,5.2rem)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.035em;text-shadow:0 3px 0 #805d22,0 8px 26px #f6d17c45}
+    .subtitle{margin:14px 0 0;color:#e5eee2;font-size:clamp(1rem,2.4vw,1.2rem);line-height:1.55}
+    .scene{display:grid;grid-template-columns:minmax(120px,1fr) minmax(260px,440px) minmax(120px,1fr);align-items:center;gap:clamp(10px,3vw,34px);width:min(100%,1000px);margin:26px auto 0}
+    .elf{display:block;width:100%;height:clamp(230px,39vw,390px);object-fit:contain;filter:drop-shadow(0 10px 18px #04171185);animation:float 3s ease-in-out infinite}
+    .elf.left{justify-self:end}.elf.right{justify-self:start;animation-name:float-flipped}
+    @keyframes float{50%{transform:translateY(-9px) rotate(1deg)}}
+    @keyframes float-flipped{50%{transform:translateY(-9px) rotate(-1deg)}}
+    .center{min-width:0;padding:clamp(18px,3vw,30px);border:1px solid #f6d17c70;border-radius:24px;background:linear-gradient(145deg,#104333ed,#092b25f2);box-shadow:0 22px 65px #031b1690,inset 0 1px #ffffff18}
+    .qr-caption{margin:0 0 16px;color:var(--gold);font:700 clamp(1.15rem,3vw,1.55rem) Georgia,"Times New Roman",serif}
+    .qr-paper{display:grid;place-items:center;width:min(100%,340px);min-height:220px;margin:0 auto 20px;padding:14px;border:1px solid #fff;border-radius:16px;background:#fff;box-shadow:0 12px 34px #0005}
+    .qr-paper img{display:block;width:min(100%,300px);height:auto;max-height:300px;object-fit:contain;image-rendering:pixelated}
+    .button{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:52px;padding:12px 24px;border:1px solid #fff0b8;border-radius:999px;color:#39270a;background:linear-gradient(135deg,#ffe9a8,#edb94e);box-shadow:0 10px 24px #0004;font:900 1.05rem "Trebuchet MS",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:transform .18s ease,filter .18s ease;-webkit-tap-highlight-color:transparent}
+    .button:hover,.button:focus-visible{transform:translateY(-2px);filter:brightness(1.07);outline:3px solid #fff4d680;outline-offset:3px}
+    .note{margin:14px 0 0;color:var(--muted);font-size:.92rem;line-height:1.5}
+    @media(max-width:680px){.page{padding:18px 12px 30px}.scene{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 4px;margin-top:22px}.elf{grid-row:1;width:min(38vw,155px);height:clamp(150px,39vw,220px)}.elf.left{justify-self:end}.elf.right{justify-self:start}.center{grid-column:1/-1;grid-row:2;width:min(100%,520px);justify-self:center;padding:22px 16px}.button{width:min(100%,320px)}.qr-paper{width:min(100%,300px);min-height:170px;padding:12px}.qr-paper img{width:min(100%,260px);max-height:260px}}
+    @media(max-width:370px){.page{padding-inline:9px}.scene{gap:7px 2px}.elf{width:min(40vw,135px);height:145px}.center{padding:19px 12px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="lights" aria-hidden="true">
+    <i class="bulb" style="--c:#f66b58;--d:-.2s"></i>
+    <i class="bulb" style="--c:#f3d16f;--d:-.7s"></i>
+    <i class="bulb" style="--c:#72d3a4;--d:-1.1s"></i>
+    <i class="bulb" style="--c:#76c8f2;--d:-.4s"></i>
+    <i class="bulb" style="--c:#f66b58;--d:-1.4s"></i>
+    <i class="bulb" style="--c:#f3d16f;--d:-.9s"></i>
+    <i class="bulb" style="--c:#72d3a4;--d:-.3s"></i>
+    <i class="bulb" style="--c:#76c8f2;--d:-1.6s"></i>
+  </div>
+
+  <main class="page">
+    <p class="eyebrow">PrimaSranda • Vánoční mise 07</p>
+    <h1>Další zastávka čeká!</h1>
+    <p class="subtitle">Skřítci MK a PS vám přinesli další stopu.<br>Naskenujte QR kód a vyrazte na místo.</p>
+
+    <section class="scene" aria-label="Skřítci drží další QR kód">
+      <img class="elf left" src="MK1.png" alt="Skřítek MK drží QR kód">
+
+      <div class="center">
+        <p class="qr-caption">Vaše další stopa</p>
+        <div class="qr-paper">
+          <img src="qr.png" alt="QR kód s další zastávkou">
+        </div>
+        <a class="button" href="s8.html">Jsme na místě <span aria-hidden="true">→</span></a>
+        <p class="note">Až dorazíte, klikněte na tlačítko.</p>
+      </div>
+
+      <img class="elf right" src="PS1.png" alt="Skřítek PS drží QR kód">
+    </section>
+  </main>
+</body>
+</html>
